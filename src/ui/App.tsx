@@ -1,3 +1,4 @@
+// App.tsx
 import { useEffect, useMemo, useState } from "react";
 import "./App.css";
 import useStatistics from "./useStatistics";
@@ -43,7 +44,8 @@ function App() {
   }, [view, cpuUsage, memoryUsage, diskUsage]);
 
   useEffect(() => {
-    return window.electron.subscribeChangeView((view) => setView(view));
+    const unsubscribe = window.electron.subscribeChangeView((view) => setView(view));
+    return () => unsubscribe();
   }, []);
 
   return (
@@ -53,15 +55,15 @@ function App() {
         <button id="maximize" onClick={() => window.electron.sendFrameWindowAction("MAXIMIZE")} />
         <button id="minimize" onClick={() => window.electron.sendFrameWindowAction("MINIMIZE")} />
       </header>
-      <div>
+      <div id="root">
         <h1>
           Electron + Vite + React + Me + <span className="love">💗</span>
         </h1>
-        <div style={{ border: "1px solid white", display: "flex", justifyContent: "center" }}>
-          <aside style={{ border: "1px solid white", width: "33.5%" }}>
+        <div style={{ display: "flex", padding: "1rem" }}>
+          <aside style={{ width: "33%" }}>
             <SidebarCard
               title="CPU"
-              subtitle={staticData.data?.cpuModel ?? ""}
+              subtitle={staticData.data?.cpuModel ?? "Loading..."}
               data={cpuUsage}
               onClick={() => setView("CPU")}
               fill={COLOR_MAP.CPU.fill}
@@ -69,7 +71,11 @@ function App() {
             />
             <SidebarCard
               title="MEMORY"
-              subtitle={staticData.data?.totalMemoryGB + " GB"}
+              subtitle={
+                staticData.data?.totalMemoryGB
+                  ? `${staticData.data.totalMemoryGB} GB`
+                  : "Loading..."
+              }
               data={memoryUsage}
               onClick={() => setView("MEMORY")}
               fill={COLOR_MAP.MEMORY.fill}
@@ -77,14 +83,16 @@ function App() {
             />
             <SidebarCard
               title="DISK"
-              subtitle={staticData.data?.totalStorage + " GB"}
+              subtitle={
+                staticData.data?.totalStorage ? `${staticData.data.totalStorage} GB` : "Loading..."
+              }
               data={diskUsage}
               onClick={() => setView("DISK")}
               fill={COLOR_MAP.DISK.fill}
               stroke={COLOR_MAP.DISK.stroke}
             />
           </aside>
-          <main style={{ border: "1px solid white", width: "66.5%" }}>
+          <main style={{ width: "66%" }}>
             <div style={{ height: "100%", minHeight: 300 }}>
               <Chart
                 fill={COLOR_MAP[view].fill}
@@ -117,16 +125,31 @@ function SidebarCard({
 }) {
   return (
     <div
+      className="SidebarCard"
       style={{
-        padding: "1rem",
-        borderRadius: "0.5rem",
+        padding: "1.5rem",
+        border: "1px solid #333",
+        borderRadius: "0.75rem",
         cursor: "pointer",
+        backgroundColor: "#252525",
+        marginBottom: "1rem",
+        transition: "transform 0.3s ease, box-shadow 0.3s ease",
+        overflow: "hidden",
       }}
       onClick={onClick}
     >
-      <div style={{ display: "flex", justifyContent: "space-between" }}>
-        <span>{title}</span>
-        <span>{subtitle}</span>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          marginBottom: "1rem",
+          fontSize: "1.1rem",
+          fontWeight: "bold",
+        }}
+      >
+        <span style={{ color: "#ffffff" }}>{title}</span>
+        <span style={{ fontSize: "0.9rem", color: "#bbb" }}>{subtitle}</span>
       </div>
       <div style={{ height: 80 }}>
         <Chart fill={fill} stroke={stroke} data={data} maxDataPoints={3} />

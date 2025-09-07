@@ -1,42 +1,176 @@
 header {
   width: 100%;
   text-align: left;
-  padding: 0.5rem;
+  padding: 0.75rem 1rem; /* Slightly more padding for a bolder feel */
   box-sizing: border-box;
-  background-color: #181818;
+  background-color: #222; /* Darker background for header */
   -webkit-app-region: drag;
+  border-bottom: 2px solid #ff6b6b; /* A bold accent line */
 }
 
 header button {
   all: unset;
   border-radius: 50%;
-  width: 1rem;
-  height: 1rem;
-  margin: 0.25rem;
+  width: 1.2rem; /* Slightly larger buttons */
+  height: 1.2rem;
+  margin: 0 0.4rem; /* Adjusted margin */
   -webkit-app-region: no-drag;
+  cursor: pointer; /* Explicitly set cursor to pointer */
+  transition: transform 0.2s ease-in-out; /* Smooth hover effect */
 }
 
-.love:hover {
-  filter: drop-shadow(0 0 0.75rem crimson);
+header button:hover {
+  transform: scale(1.1); /* Slightly enlarge on hover */
 }
 
 #close {
-  background-color: red;
+  background-color: #ff6b6b; /* More vibrant red */
 }
 
 #minimize {
-  background-color: yellow;
+  background-color: #ffe66d; /* More vibrant yellow */
 }
 
 #maximize {
-  background-color: lime;
+  background-color: #66ff66; /* More vibrant green */
 }
 
 #root {
   margin: 0 auto;
   text-align: center;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; /* Modern, clean font */
+  background-color: #1a1a1a; /* Very dark background for the app */
+  color: #e0e0e0; /* Light text color for contrast */
+  min-height: 100vh;
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #1a1a1a;
+  color: #e0e0e0;
+}
+
+.love:hover {
+  filter: drop-shadow(0 0 1rem rgba(255, 107, 107, 0.7));
+}
+
+h1 {
+  font-size: 2.5rem; /* Larger, bolder heading */
+  margin-bottom: 1.5rem;
+  color: #ffffff; /* White for the main heading */
+  text-shadow: 0 0 10px rgba(255, 107, 107, 0.7); /* Subtle glow */
+}
+
+.love {
+  color: #ff6b6b; /* Matching accent color */
+  animation: pulse 2s infinite; /* Pulsing animation for love */
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+aside {
+  padding-right: 1rem;
+}
+
+main {
+  padding-left: 1rem;
+}
+
+.SidebarCard {
+  /* Added class for easier styling */
+  padding: 1.5rem; /* More padding */
+  border: 1px solid #333; /* Darker border */
+  border-radius: 0.75rem; /* More rounded corners */
+  cursor: pointer;
+  background-color: #252525; /* Slightly lighter dark background for cards */
+  margin-bottom: 1rem; /* Spacing between cards */
+  transition: transform 0.3s ease, box-shadow 0.3s ease; /* Smooth transitions */
+  overflow: hidden; /* To contain chart smoothly */
+}
+
+.SidebarCard:hover {
+  transform: translateY(-5px); /* Lift effect on hover */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5); /* Deeper shadow */
+}
+
+.SidebarCard *:hover {
+  cursor: pointer;
+}
+
+.SidebarCard > div:first-child {
+  /* Flex container for title and subtitle */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+.SidebarCard > div:first-child span:first-child {
+  color: #ffffff; /* White for titles */
+}
+
+.SidebarCard > div:first-child span:last-child {
+  font-size: 0.9rem;
+  color: #bbb; /* Lighter grey for subtitles */
+}
+
+.SidebarCard > div:last-child {
+  /* Container for the small chart */
+  height: 80px;
+  margin-top: 0.5rem;
+}
+
+/* Chart.tsx and BaseChart.tsx adjustments for a bolder look */
+/* BaseChart.tsx */
+.recharts-wrapper {
+  /* Target the main chart container */
+  border-radius: 0.75rem; /* Rounded corners for the chart area */
+  background-color: #252525; /* Dark background for the chart */
+  border: 1px solid #333; /* Subtle border */
+}
+
+.recharts-cartesian-grid-line {
+  stroke: #444 !important; /* Darker grid lines */
+}
+
+.recharts-area-area {
+  stroke-width: 3px !important; /* Thicker lines */
+}
+
+.recharts-yAxis .recharts-axis-ticks {
+  stroke: #444 !important; /* Make Y-axis ticks visible */
+}
+
+.recharts-yAxis .recharts-axis-line {
+  stroke: #444 !important; /* Make Y-axis line visible */
+}
+
+.recharts-yAxis .recharts-layer {
+  fill: #e0e0e0 !important; /* Make Y-axis labels readable */
+}
+
+.recharts-xAxis .recharts-axis-ticks {
+  stroke: #444 !important; /* Make X-axis ticks visible */
+}
+
+.recharts-xAxis .recharts-axis-line {
+  stroke: #444 !important; /* Make X-axis line visible */
+}
+
+.recharts-xAxis .recharts-layer {
+  fill: #e0e0e0 !important; /* Make X-axis labels readable */
 }
