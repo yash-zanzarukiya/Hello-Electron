@@ -13,13 +13,18 @@ export function createTray(mainWindow: BrowserWindow) {
   tray.setContextMenu(
     Menu.buildFromTemplate([
       {
-        label: "show",
+        label: "Show",
         click: () => {
           mainWindow.show();
           app.dock?.show();
         },
       },
-      { label: "exit", click: () => app.quit() },
+      { label: "Exit", click: () => app.quit() },
     ])
   );
+
+  tray.on("double-click", () => {
+    mainWindow.show();
+    app.dock?.show();
+  });
 }
